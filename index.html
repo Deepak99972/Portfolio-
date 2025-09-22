@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepak Kumar - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a; /* Slate-900 */
+            color: #e2e8f0; /* Slate-200 */
+            overflow-x: hidden;
+        }
+
+        .hero-bg {
+            background: linear-gradient(to bottom, #1e293b, #0f172a);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.3; /* Increased opacity for better visibility */
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #2dd4bf 0%, #06b6d4 100%); /* Teal to Cyan */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .card {
+            background-color: rgba(30, 41, 59, 0.8); /* Slate-800 with transparency */
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item {
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+
+        .skill-item.in-view {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #1e293b; /* Slate-800 */
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            background: #06b6d4; /* Cyan */
+            border-radius: 50%;
+            border: 2px solid #0f172a; /* Slate-900 */
+        }
+        .timeline-item-fade {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .timeline-item-fade.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .progress-bar-container {
+            background-color: #1e293b;
+            border-radius: 9999px;
+            height: 0.75rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #2dd4bf, #06b6d4); /* Teal to Cyan */
+            height: 100%;
+            transition: width 1s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 left-0 bg-gray-800 bg-opacity-80 backdrop-blur-sm shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">Deepak Kumar</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-400 hover:text-white transition-colors duration-300">About</a>
+                <a href="#skills" class="text-gray-400 hover:text-white transition-colors duration-300">Skills</a>
+                <a href="#projects" class="text-gray-400 hover:text-white transition-colors duration-300">Projects</a>
+                <a href="#experience" class="text-gray-400 hover:text-white transition-colors duration-300">Experience</a>
+                <a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-400 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#about" class="block py-2 px-4 text-sm text-gray-400 hover:bg-gray-700 transition-colors duration-300">About</a>
+            <a href="#skills" class="block py-2 px-4 text-sm text-gray-400 hover:bg-gray-700 transition-colors duration-300">Skills</a>
+            <a href="#projects" class="block py-2 px-4 text-sm text-gray-400 hover:bg-gray-700 transition-colors duration-300">Projects</a>
+            <a href="#experience" class="block py-2 px-4 text-sm text-gray-400 hover:bg-gray-700 transition-colors duration-300">Experience</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-gray-400 hover:bg-gray-700 transition-colors duration-300">Contact</a>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center justify-center text-center p-4 md:p-8">
+        <canvas id="bg-canvas"></canvas>
+        <div class="container mx-auto max-w-4xl z-10 space-y-6 pt-16">
+            <!-- Profile Photo -->
+            <img class="w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-full object-cover border-4 border-cyan-400 shadow-lg"
+                 src="photo1.JPG"
+                 alt="Deepak Kumar Profile Photo">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight">
+                Hi, I'm Deepak Kumar
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-gray-300 tracking-wide">
+                B.Tech Computer Science Student | Aspiring Software Developer
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
+                <a href="#contact" class="btn-primary text-white py-3 px-8 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
+                    Hire Me
+                </a>
+                <a href="Deepak_Kumar_Resume.pdf" class="bg-gray-700 text-gray-300 py-3 px-8 rounded-full font-semibold border border-gray-600 hover:border-gray-400 transition-colors duration-300">
+                    Download Resume
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- About Me Section -->
+        <section id="about" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="text-gray-300 space-y-4 text-lg">
+                    <p>Hello! My name is Deepak Kumar, and I am a B.Tech Computer Science Engineering student at Uttaranchal University. With a strong passion for technology and software development, I am dedicated to honing my skills to build impactful and innovative solutions.</p>
+                    <p>I have a solid foundation in core computer science concepts and a keen interest in data structures, algorithms, and full-stack development. My goal is to leverage my skills in Java, Python, and web technologies to contribute to the software industry and solve complex real-world problems.</p>
+                </div>
+                <div class="flex justify-center md:justify-end">
+                    <div class="card p-6 md:p-8 w-full max-w-sm rounded-xl">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Quick Facts</h3>
+                        <ul class="text-gray-300 space-y-3 text-base">
+                            <li><span class="font-semibold text-gray-200">Education:</span> B.Tech in CSE, Uttaranchal University</li>
+                            <li><span class="font-semibold text-gray-200">Location:</span> Dehradun, India</li>
+                            <li><span class="font-semibold text-gray-200">CGPA:</span> 8.03/10</li>
+                            <li><span class="font-semibold text-gray-200">GitHub:</span> Exhibits personal projects</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Education Section -->
+        <section id="education" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">Education</h2>
+            <div class="space-y-8 max-w-3xl mx-auto">
+                <!-- University -->
+                <div class="timeline-item timeline-item-fade">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-semibold text-white">B.Tech in Computer Science and Engineering</h3>
+                        <p class="text-gray-300">Uttaranchal University, Dehradun, India | 2021-2025</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-300">
+                            <li>Current CGPA: 8.03/10</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- High School -->
+                <div class="timeline-item timeline-item-fade" style="transition-delay: 0.2s;">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-semibold text-white">Class 12, CBSE</h3>
+                        <p class="text-gray-300">Vivekanada School, Dehradun, India | 2021</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-300">
+                            <li>Percentage: 72%</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Class 10 -->
+                <div class="timeline-item timeline-item-fade" style="transition-delay: 0.4s;">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-semibold text-white">Class 10, CBSE</h3>
+                        <p class="text-gray-300">Vivekanada School, Dehradun, India | 2018</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-300">
+                            <li>Percentage: 64%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">Technical Skills</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Languages -->
+                <div class="skill-item card p-6 text-center">
+                    <h4 class="text-xl font-semibold mb-2 text-white">Languages</h4>
+                    <ul class="text-gray-300 space-y-2">
+                        <li>Java</li>
+                        <li>C++</li>
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                    </ul>
+                </div>
+                <!-- Data Structures & Algorithms -->
+                <div class="skill-item card p-6 text-center" style="transition-delay: 0.1s;">
+                    <h4 class="text-xl font-semibold mb-2 text-white">DSA</h4>
+                    <ul class="text-gray-300 space-y-2">
+                        <li>Arrays</li>
+                        <li>Strings</li>
+                        <li>Linked Lists</li>
+                        <li>Trees</li>
+                        <li>Hash Tables</li>
+                    </ul>
+                </div>
+                <!-- Frameworks -->
+                <div class="skill-item card p-6 text-center" style="transition-delay: 0.2s;">
+                    <h4 class="text-xl font-semibold mb-2 text-white">Frameworks</h4>
+                    <ul class="text-gray-300 space-y-2">
+                        <li>Angular</li>
+                        <li>React</li>
+                        <li>Context API</li>
+                    </ul>
+                </div>
+                <!-- Databases & Tools -->
+                <div class="skill-item card p-6 text-center" style="transition-delay: 0.3s;">
+                    <h4 class="text-xl font-semibold mb-2 text-white">Databases & Tools</h4>
+                    <ul class="text-gray-300 space-y-2">
+                        <li>MySQL</li>
+                        <li>MongoDB</li>
+                        <li>GitHub / Git</li>
+                        <li>VS Code</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">My Projects</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1: Code Hunter -->
+                <div class="project-card card p-6 transition-transform duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Code Hunter</h3>
+                    <p class="text-gray-300 mb-4">A data-driven web application built with Angular, MongoDB, and Firebase. This project showcases my skills in creating structured frontend user interfaces and utilizing backend services for data management.</p>
+                    <div class="flex flex-wrap gap-2 text-sm font-medium mb-4">
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Angular</span>
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">MongoDB</span>
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Firebase</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/Deepak99972" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">
+                            GitHub Link
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Blog Website -->
+                <div class="project-card card p-6 transition-transform duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-2">Blog Website</h3>
+                    <p class="text-gray-300 mb-4">A blog website developed using React.js, Redux, and Appwrite. This project highlights my proficiency in modern web development frameworks and state management for a dynamic user experience.</p>
+                    <div class="flex flex-wrap gap-2 text-sm font-medium mb-4">
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">React.js</span>
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Redux</span>
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Appwrite</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/Deepak99972" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">
+                            GitHub Link
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 3: WalletPay Microservices -->
+                <div class="project-card card p-6 transition-transform duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-2">WalletPay Microservices</h3>
+                    <p class="text-gray-300 mb-4">Built a microservices-based backend enabling wallet-to-wallet transfers and Razorpay fund additions. Implemented secure APIs with Spring Security and facilitated asynchronous communication via Apache Kafka. The system includes a User Service, Wallet Service, Transaction Service, and Notification Service.</p>
+                    <div class="flex flex-wrap gap-2 text-sm font-medium mb-4">
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Spring Boot</span>
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Spring Security</span>
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Kafka</span>
+                        <span class="bg-gray-700 text-gray-300 rounded-full px-3 py-1">Razorpay</span>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/Deepak99972" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">
+                            GitHub Link
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">Experience</h2>
+            <div class="space-y-8">
+                <!-- Internship 1 -->
+                <div class="timeline-item timeline-item-fade">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-semibold text-white">Web Development Intern</h3>
+                        <p class="text-gray-300">Internshala | Sep '23 – Oct '23</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-300">
+                            <li>Implemented HTML, CSS, and JavaScript to develop a responsive website.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Internship 2 -->
+                <div class="timeline-item timeline-item-fade" style="transition-delay: 0.2s;">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-semibold text-white">Data Science Intern</h3>
+                        <p class="text-gray-300">Skill Up | Oct '23 – Jan '24</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-300">
+                            <li>Worked on key data science libraries like Pandas, NumPy, SciPy, Scikit-Learn, TensorFlow, Matplotlib, and Seaborn.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Internship 3 -->
+                <div class="timeline-item timeline-item-fade" style="transition-delay: 0.4s;">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-semibold text-white">Full Stack Development Intern</h3>
+                        <p class="text-300">Skill Up | Jun '23 – Aug '23</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-300">
+                            <li>Gained hands-on experience with Angular, HTML, CSS, Git, Core Java, SQL, and MongoDB.</li>
+                            <li>Automated database operations using JavaScript and Firebase.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Achievements Section -->
+        <section id="achievements" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">Achievements & Certifications</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Certifications -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-white mb-2">Certifications</h3>
+                    <ul class="text-gray-300 space-y-2">
+                        <li>Web Development - Brillica Services</li>
+                        <li>Data Science - Internshala</li>
+                        <li>Full Stack Development - Skill up</li>
+                    </ul>
+                </div>
+                <!-- Coding Profiles -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-white mb-2">Coding Profiles</h3>
+                    <ul class="text-gray-300 space-y-2">
+                        <li><span class="font-semibold text-gray-200">Leetcode:</span> Completed 100+ challenges to refine problem-solving skills.</li>
+                        <li><span class="font-semibold text-gray-200">Geekforgeeks:</span> 3-star rating with 100+ solved problems.</li>
+                    </ul>
+                </div>
+                <!-- Extra-Curricular -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-white mb-2">Extra-Curricular</h3>
+                    <p class="text-gray-300">Managed events as a Coordinator for the Sports and Cultural Committee at UIT, Uttaranchal University.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-white">Get In Touch</h2>
+            <div class="max-w-xl mx-auto space-y-8">
+                <!-- Contact Form -->
+                <form class="card p-8 space-y-6">
+                    <div>
+                        <label for="name" class="block text-gray-300 mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-gray-300 mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-300 mb-2">Message</label>
+                        <textarea id="message" name="message" rows="4" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-3 rounded-lg font-semibold text-white shadow-lg hover:shadow-xl transition-all duration-300">
+                        Send Message
+                    </button>
+                </form>
+
+                <!-- Social Links -->
+                <div class="flex justify-center items-center gap-6">
+                    <a href="mailto:dk0602841@gmail.com" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12.713l-11.758-11.723v22.254h23.516v-22.254l-11.758 11.723zM12 11.287l-10.428-10.375h20.856l-10.428 10.375z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/deepak-kumar" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.769s.784-1.769 1.75-1.769 1.75.79 1.75 1.769-.783 1.769-1.75 1.769zm13.5 12.268h-3v-5.604c0-3.368-4.013-3.093-4.013 0v5.604h-3v-11h3v1.765c1.396-2.586 7.013-2.613 7.013 2.503v6.732z"/></svg>
+                    </a>
+                    <a href="https://github.com/Deepak99972" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.809 1.309 3.492 1.001.109-.777.418-1.309.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.468-2.381 1.236-3.221-.124-.305-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.008-.399 1.025 0 2.051.133 3.009.399 2.291-1.552 3.298-1.23 3.298-1.23.652 1.652.241 2.871.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-500 text-center py-6">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 Deepak Kumar. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close mobile menu after clicking a link
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // AOS-like functionality for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        // observer.unobserve(entry.target); // Uncomment to trigger animation only once
+                    } else {
+                         entry.target.classList.remove('in-view'); // Re-trigger on scroll back
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+            document.querySelectorAll('.skill-item, .timeline-item-fade').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Background grid animation for Hero Section
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = {
+            x: null,
+            y: null,
+            radius: 120 // Mouse interaction radius
+        };
+        const particleSize = 1;
+        const spacing = 40; // Spacing between grid points
+
+        // Event listener for mouse movement to make particles interactive
+        window.addEventListener('mousemove', function(event) {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        // Function to resize canvas and regenerate grid
+        const resizeCanvas = () => {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            initGrid();
+        };
+
+        // Initialize particles in a grid
+        const initGrid = () => {
+            particles = [];
+            const rows = Math.ceil(canvas.height / spacing);
+            const cols = Math.ceil(canvas.width / spacing);
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const x = c * spacing + Math.random() * 5 - 2.5; // Small random jitter
+                    const y = r * spacing + Math.random() * 5 - 2.5;
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: 0,
+                        vy: 0,
+                        baseX: x,
+                        baseY: y
+                    });
+                }
+            }
+        };
+
+        // Animation loop
+        const animate = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                const dx = mouse.x - p.x;
+                const dy = mouse.y - p.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                // Repel particles from mouse
+                if (distance < mouse.radius) {
+                    const forceDirectionX = dx / distance;
+                    const forceDirectionY = dy / distance;
+                    const maxDistance = mouse.radius;
+                    const force = (maxDistance - distance) / maxDistance;
+                    p.vx -= forceDirectionX * force;
+                    p.vy -= forceDirectionY * force;
+                }
+
+                // Return particles to original position
+                p.vx += (p.baseX - p.x) * 0.005;
+                p.vy += (p.baseY - p.y) * 0.005;
+                
+                // Dampen velocity to prevent oscillation
+                p.vx *= 0.95;
+                p.vy *= 0.95;
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Draw the particle
+                ctx.fillStyle = '#06b6d4'; /* Cyan */
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, particleSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Connect nearby particles with lines
+            let opacityValue;
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < spacing * 1.5) { // Only connect points that are close
+                        opacityValue = 1 - (distance / (spacing * 1.5));
+                        ctx.strokeStyle = `rgba(6, 182, 212, ${opacityValue})`; /* Cyan */
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        };
+
+        // Initial setup and event listeners
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            animate();
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+    </script>
+</body>
+</html>
